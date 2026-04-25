@@ -1,0 +1,108 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0d1b2a;
+  --bg2:     #112240;
+  --green:   #22c55e;
+  --green-d: #15803d;
+  --amber:   #fbbf24;
+  --blue:    #60a5fa;
+  --red:     #f87171;
+  --border:  #1e3a5f;
+  --text:    #e2f0e2;
+  --muted:   #7a9fbf;
+  --font-h:  'Syne', sans-serif;
+  --font-b:  'DM Sans', sans-serif;
+  --font-num: 'Roboto Mono', monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--green-d); border-radius: 3px; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes spin   { to { transform:rotate(360deg); } }
+@keyframes pulse  { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+.animate-up { animation: fadeUp 0.35s ease forwards; }
+
+/* Card — clean solid border, no blur */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+
+/* Inputs and selects */
+.input-base {
+  width: 100%;
+  background: #0d1b2a;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: var(--font-b);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-base:focus { border-color: var(--green); }
+.input-base option { background: var(--bg2); }
+
+/* Number inputs — mono font for clear digit reading */
+.input-base[type="number"] {
+  font-family: var(--font-num);
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+input[type="range"] {
+  accent-color: var(--green);
+  width: 100%;
+  cursor: pointer;
+  height: 4px;
+}
+
+/* Primary button */
+.btn-primary {
+  background: var(--green-d);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 28px;
+  width: 100%;
+  font-family: var(--font-h);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--green);
+  transform: translateY(-1px);
+}
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Number display — used in cards and sliders */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+/* Section divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}

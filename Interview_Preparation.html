@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Interview Preparation — AI Crop Intelligence System</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7f2;
+    color: #1a2e1a;
+    font-size: 13.5px;
+    line-height: 1.7;
+    padding: 0;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    background: linear-gradient(145deg, #0d2b0d, #1a5c1a, #0d2b0d);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+  .cover .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    padding: 6px 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    color: #90ee90;
+  }
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: #ffffff;
+  }
+  .cover h1 span { color: #4ade80; }
+  .cover .subtitle {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 680px;
+    margin-bottom: 48px;
+  }
+  .cover-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .cover-stat .val { font-family: 'Roboto Mono', monospace; font-size: 28px; font-weight: 700; color: #4ade80; }
+  .cover-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .cover-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+    max-width: 600px;
+  }
+  .tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+  }
+  .cover-footer {
+    margin-top: 48px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* MAIN CONTENT */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 40px;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #1a5c1a;
+    page-break-inside: avoid;
+  }
+  .section-icon {
+    width: 42px; height: 42px;
+    background: #1a5c1a;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0d2b0d;
+  }
+  .section-header .section-sub {
+    font-size: 12px;
+    color: #5a8a5a;
+    margin-top: 2px;
+  }
+  .section-num {
+    margin-left: auto;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    color: #aacaaa;
+    font-weight: 600;
+  }
+
+  /* Q&A CARDS */
+  .qa-block {
+    margin-bottom: 18px;
+    border-radius: 10px;
+    border: 1px solid #d4e8d4;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .q {
+    background: #eaf3ea;
+    padding: 13px 18px;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #0d2b0d;
+    display: flex;
+    gap: 10px;
+  }
+  .q-num {
+    background: #1a5c1a;
+    color: white;
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Roboto Mono', monospace;
+    flex-shrink: 0;
+    height: 22px;
+    line-height: 22px;
+    margin-top: 1px;
+  }
+  .a {
+    background: white;
+    padding: 14px 18px;
+    color: #2a3a2a;
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .a code {
+    font-family: 'Roboto Mono', monospace;
+    background: #f0f5f0;
+    border: 1px solid #d4e8d4;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 12px;
+    color: #1a5c1a;
+  }
+  .a pre {
+    font-family: 'Roboto Mono', monospace;
+    background: #f0f5f0;
+    border: 1px solid #d4e8d4;
+    border-left: 3px solid #1a5c1a;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 11.5px;
+    color: #1a3a1a;
+    margin: 10px 0;
+    overflow-x: auto;
+    line-height: 1.6;
+  }
+  .a ul, .a ol { padding-left: 20px; margin: 6px 0; }
+  .a li { margin-bottom: 4px; }
+  .a strong { color: #0d2b0d; font-weight: 700; }
+  .a .highlight {
+    background: #fff8e1;
+    border-left: 3px solid #fbbf24;
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 12.5px;
+  }
+  .a .tip {
+    background: #e8f5e8;
+    border-left: 3px solid #22c55e;
+    padding: 8px 12px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 12.5px;
+  }
+
+  /* ARCH DIAGRAM */
+  .arch-box {
+    background: white;
+    border: 1px solid #d4e8d4;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+    page-break-inside: avoid;
+  }
+  .arch-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 12px;
+  }
+  .arch-node {
+    background: #eaf3ea;
+    border: 1.5px solid #1a5c1a;
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0d2b0d;
+    min-width: 130px;
+  }
+  .arch-node .sub { font-size: 10px; color: #5a8a5a; font-weight: 400; margin-top: 2px; }
+  .arch-arrow {
+    color: #1a5c1a;
+    font-size: 20px;
+    padding: 0 8px;
+    font-weight: 700;
+  }
+
+  /* FEATURE TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 12.5px;
+  }
+  th {
+    background: #1a5c1a;
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #d4e8d4;
+    color: #2a3a2a;
+  }
+  tr:nth-child(even) td { background: #f5faf5; }
+  td code { font-family: 'Roboto Mono', monospace; font-size: 11.5px; color: #1a5c1a; font-weight: 600; }
+
+  /* SECTION DIVIDER */
+  .section-break {
+    margin: 40px 0;
+    height: 2px;
+    background: linear-gradient(90deg, #1a5c1a, transparent);
+    border-radius: 2px;
+  }
+
+  /* QUICK TIPS BOX */
+  .tips-box {
+    background: #fff8e1;
+    border: 1.5px solid #fbbf24;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    page-break-inside: avoid;
+  }
+  .tips-box h4 { color: #92400e; font-size: 13px; margin-bottom: 8px; }
+  .tips-box li { color: #78350f; font-size: 12.5px; margin-bottom: 4px; }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .cover { min-height: 100vh; }
+    .page { padding: 32px 36px; }
+    .section-break { margin: 28px 0; }
+    .qa-block { break-inside: avoid; }
+    .section-header { break-after: avoid; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<div class="cover">
+  <div class="badge">Final Year Project — CSE 2025</div>
+  <h1>🌾 AI Crop Intelligence<br/><span>Interview Preparation</span></h1>
+  <p class="subtitle">Complete viva, technical, and HR interview guide for the AI-powered Crop Recommendation System built with Machine Learning, Flask, and React.</p>
+  <div class="cover-grid">
+    <div class="cover-stat"><div class="val">70+</div><div class="lbl">Q&amp;A Covered</div></div>
+    <div class="cover-stat"><div class="val">10</div><div class="lbl">Topic Sections</div></div>
+    <div class="cover-stat"><div class="val">300</div><div class="lbl">Dataset Rows</div></div>
+  </div>
+  <div class="cover-tags">
+    <span class="tag">Random Forest</span>
+    <span class="tag">Linear Regression</span>
+    <span class="tag">Flask REST API</span>
+    <span class="tag">React + Vite</span>
+    <span class="tag">SQLite</span>
+    <span class="tag">scikit-learn</span>
+    <span class="tag">pandas</span>
+    <span class="tag">numpy</span>
+    <span class="tag">Recharts</span>
+    <span class="tag">Geolocation API</span>
+    <span class="tag">OpenStreetMap</span>
+    <span class="tag">Pickle</span>
+  </div>
+  <div class="cover-footer">OPEN IN BROWSER → CTRL+P → SAVE AS PDF</div>
+</div>
+
+<!-- ═══════════════ PAGE ═══════════════ -->
+<div class="page">
+
+<!-- ─── SECTION 1: PROJECT OVERVIEW ─── -->
+<div class="section-header">
+  <div class="section-icon">📋</div>
+  <div>
+    <h2>Section 1 — Project Overview</h2>
+    <div class="section-sub">What to say when asked "Tell me about your project"</div>
+  </div>
+  <div class="section-num">Q1–Q7</div>
+</div>
+
+<div class="arch-box">
+  <div style="text-align:center;font-weight:800;font-size:13px;color:#0d2b0d;margin-bottom:18px;">System Architecture — Data Flow</div>
+  <div class="arch-row">
+    <div class="arch-node">👨‍🌾 Farmer<div class="sub">React Browser UI<br/>localhost:3001</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">⚙️ Vite Proxy<div class="sub">Forwards /api/*<br/>port 3001→5000</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">🐍 Flask API<div class="sub">REST Endpoints<br/>localhost:5000</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">🤖 ML Models<div class="sub">RandomForest<br/>+ LinearRegression</div></div>
+  </div>
+  <div class="arch-row" style="margin-top:8px;">
+    <div class="arch-node" style="min-width:180px;">📊 Dataset (CSV)<div class="sub">300 rows × 9 columns<br/>10 crop types</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">🏋️ model_train.py<div class="sub">Train + evaluate<br/>80/20 split</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">💾 Pickle Files<div class="sub">crop_model.pkl<br/>yield_model.pkl</div></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node">🗄️ SQLite DB<div class="sub">predictions.db<br/>History storage</div></div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q1</span> What is your project about? Give a 1-minute summary.</div>
+  <div class="a">
+    My final year project is an <strong>AI-powered Crop Recommendation System</strong> designed to help Indian farmers decide which crop to grow each season. A farmer enters details about their farm — location, soil type, land size, water availability, expected temperature, rainfall, humidity, and investment budget — and the system uses <strong>Machine Learning</strong> to recommend the best crop, predict the expected yield per acre, estimate the total profit based on MSP (Minimum Support Price) market rates, and assess the farming risk level. The system also tells the farmer the best time to sow and harvest. It is built using <strong>Python (Flask)</strong> for the backend, <strong>Random Forest</strong> for crop classification, <strong>Linear Regression</strong> for yield prediction, and <strong>React.js</strong> for the frontend UI.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q2</span> What problem does this project solve?</div>
+  <div class="a">
+    Indian farmers often choose crops based on tradition or guesswork, leading to poor yields, financial loss, and crop mismatch with local soil and climate. Our system solves this by providing <strong>data-driven crop recommendations</strong> tailored to the farmer's specific conditions. It helps farmers:<br/><br/>
+    <ul>
+      <li>Avoid choosing a crop unsuitable for their soil or rainfall</li>
+      <li>Know expected earnings before investing</li>
+      <li>Understand risk levels (drought, pest, etc.)</li>
+      <li>Get the correct sowing and harvesting calendar</li>
+    </ul>
+    <div class="tip">💡 Answer point: India has 140M+ farming households. Even a 10% improvement in crop selection can save billions in losses.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q3</span> What are the 8 input parameters your system takes?</div>
+  <div class="a">
+    <table>
+      <tr><th>Parameter</th><th>Type</th><th>Range / Options</th><th>Why It Matters</th></tr>
+      <tr><td>Location</td><td>Text</td><td>Any village/district</td><td>For display and history tracking</td></tr>
+      <tr><td>Soil Type</td><td>Categorical</td><td>Sandy, Loamy, Clay, Black, Red</td><td>Crops need specific soil chemistry</td></tr>
+      <tr><td>Land Size</td><td>Number</td><td>0.5 – 100 acres</td><td>Used to calculate total yield and profit</td></tr>
+      <tr><td>Water Availability</td><td>Categorical</td><td>Low, Medium, High</td><td>Crops have different water requirements</td></tr>
+      <tr><td>Temperature (°C)</td><td>Number</td><td>10 – 45°C</td><td>Crops are temperature sensitive</td></tr>
+      <tr><td>Rainfall (mm/yr)</td><td>Number</td><td>200 – 2500 mm</td><td>Major factor in crop selection</td></tr>
+      <tr><td>Humidity (%)</td><td>Number</td><td>30 – 95%</td><td>Affects disease and growth</td></tr>
+      <tr><td>Budget (INR)</td><td>Number</td><td>₹5,000 – ₹5,00,000</td><td>Some crops need high investment</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q4</span> What outputs does the system produce?</div>
+  <div class="a">
+    <ul>
+      <li><strong>Recommended crop</strong> (e.g., Rice, Wheat, Cotton)</li>
+      <li><strong>AI confidence %</strong> — how sure the model is (e.g., 87.3%)</li>
+      <li><strong>Yield per acre</strong> — in quintals/acre</li>
+      <li><strong>Total yield</strong> — yield × land size</li>
+      <li><strong>Estimated profit</strong> — total yield × MSP market rate</li>
+      <li><strong>Market price</strong> — MSP rate used (e.g., ₹2,183/qtl for Rice)</li>
+      <li><strong>Risk level</strong> — Low / Medium / High based on climate and budget</li>
+      <li><strong>Top 3 crop recommendations</strong> with confidence scores (bar chart)</li>
+      <li><strong>Crop calendar</strong> — sowing and harvesting months</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q5</span> Which 10 crops does your system support?</div>
+  <div class="a">
+    Rice, Wheat, Maize, Cotton, Soybean, Groundnut, Sugarcane, Onion, Potato, and Turmeric.
+    These were chosen because they cover the major Kharif, Rabi, and Zaid crops grown across India and represent diverse soil, water, and climate requirements.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q6</span> What technologies did you use and why?</div>
+  <div class="a">
+    <table>
+      <tr><th>Technology</th><th>Used For</th><th>Why Chosen</th></tr>
+      <tr><td>Python</td><td>Backend, ML</td><td>Best ecosystem for ML (scikit-learn, pandas)</td></tr>
+      <tr><td>scikit-learn</td><td>ML models</td><td>Industry-standard, easy API</td></tr>
+      <tr><td>Flask</td><td>REST API server</td><td>Lightweight, Python-native, quick to set up</td></tr>
+      <tr><td>SQLite</td><td>Prediction history DB</td><td>No setup required, serverless, file-based</td></tr>
+      <tr><td>React.js</td><td>Frontend UI</td><td>Component-based, fast rendering</td></tr>
+      <tr><td>Vite</td><td>Frontend build tool</td><td>Faster than CRA, built-in proxy for API</td></tr>
+      <tr><td>Axios</td><td>HTTP requests</td><td>Cleaner than fetch, auto JSON parsing</td></tr>
+      <tr><td>Recharts</td><td>Bar chart</td><td>React-native chart library</td></tr>
+      <tr><td>Nominatim API</td><td>Reverse geocoding</td><td>Free, no API key, OpenStreetMap-based</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q7</span> How does the live location feature work?</div>
+  <div class="a">
+    The browser's built-in <strong>Geolocation API</strong> (<code>navigator.geolocation.getCurrentPosition()</code>) gets the user's GPS coordinates (latitude, longitude). These coordinates are then sent to the <strong>OpenStreetMap Nominatim reverse geocoding API</strong> — a free, open-source service that converts coordinates to a human-readable place name (village, district, state). No API key is required. The location field is then automatically filled with the result, e.g., "Pune, Maharashtra".
+    <div class="tip">💡 Tip: If location permission is denied, the system shows a friendly error message asking the user to allow access and try again.</div>
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 2: DATASET ─── -->
+<div class="section-header">
+  <div class="section-icon">📊</div>
+  <div>
+    <h2>Section 2 — Dataset Questions</h2>
+    <div class="section-sub">How data was created, structured, and used</div>
+  </div>
+  <div class="section-num">Q8–Q14</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q8</span> Where did you get your dataset? Is it real or synthetic?</div>
+  <div class="a">
+    The dataset is <strong>synthetic (generated programmatically)</strong> using <code>generate_dataset.py</code>. We generated <strong>300 rows</strong> — 30 samples per crop × 10 crops. Each sample uses realistic agronomic parameter ranges sourced from Indian agricultural research data. For example, Rice grows best at 22–35°C with 1200–2500 mm rainfall, while Wheat needs 12–25°C with only 300–800 mm rainfall. Random noise was added to make samples realistic.
+    <div class="highlight">⚠️ Be ready to explain: "We used synthetic data because real labeled farm data with all 7 parameters is difficult to collect publicly. Our ranges are based on official ICAR (Indian Council of Agricultural Research) crop guidelines."</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q9</span> What are the columns in your dataset?</div>
+  <div class="a">
+    <table>
+      <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+      <tr><td><code>temperature</code></td><td>Float</td><td>Average temperature (°C)</td></tr>
+      <tr><td><code>humidity</code></td><td>Float</td><td>Humidity percentage</td></tr>
+      <tr><td><code>rainfall</code></td><td>Float</td><td>Annual rainfall in mm</td></tr>
+      <tr><td><code>soil_type_encoded</code></td><td>Int</td><td>Sandy=0, Loamy=1, Clay=2, Black=3, Red=4</td></tr>
+      <tr><td><code>land_size</code></td><td>Float</td><td>Farm land in acres (1–50)</td></tr>
+      <tr><td><code>water_availability</code></td><td>Int</td><td>Low=0, Medium=1, High=2</td></tr>
+      <tr><td><code>budget</code></td><td>Int</td><td>Investment in INR (10,000–5,00,000)</td></tr>
+      <tr><td><code>crop</code></td><td>String</td><td>Target label (10 classes)</td></tr>
+      <tr><td><code>yield_per_acre</code></td><td>Float</td><td>Regression target (quintals/acre)</td></tr>
+    </table>
+    Total: <strong>300 rows × 9 columns</strong>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q10</span> Why did you encode soil type and water availability as numbers?</div>
+  <div class="a">
+    Machine learning models like Random Forest work with <strong>numerical data only</strong>. Categorical text values like "Sandy" or "High" cannot be directly fed into the model. We used <strong>Label Encoding</strong>:<br/><br/>
+    <ul>
+      <li>Soil: Sandy=0, Loamy=1, Clay=2, Black=3, Red=4</li>
+      <li>Water: Low=0, Medium=1, High=2</li>
+    </ul>
+    <div class="highlight">⚠️ Note: The same encoding must be used consistently in both <code>generate_dataset.py</code> (training time) and <code>app.py</code> (prediction time). If they differ, the model gives wrong predictions.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q11</span> Why not use One-Hot Encoding instead of Label Encoding?</div>
+  <div class="a">
+    <strong>Label encoding was sufficient here</strong> because Random Forest is a tree-based model — it splits on feature values, so it doesn't assume an ordinal relationship between encoded integers. One-Hot Encoding would add more columns (5 columns for soil type) and increase dimensionality without benefit for tree models. One-Hot Encoding is more important for linear models (Logistic Regression, SVM) where feature magnitudes matter.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q12</span> What is <code>np.random.seed(42)</code> and why is it used?</div>
+  <div class="a">
+    Setting a random seed ensures <strong>reproducibility</strong> — every time you run <code>generate_dataset.py</code>, the same "random" numbers are generated, resulting in the same dataset. Without it, the dataset would be different every run, making results inconsistent. The value <code>42</code> is a common convention (from "The Hitchhiker's Guide to the Galaxy"), but any integer works.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q13</span> How is the dataset split for training and testing?</div>
+  <div class="a">
+    We use an <strong>80/20 train-test split</strong> — 80% (240 rows) for training, 20% (60 rows) for testing. We use <code>stratify=y_crop</code> to ensure each crop class has proportional representation in both train and test sets. Without stratification, rare classes might appear only in training or only in testing, giving misleading accuracy scores.
+    <pre>X_train, X_test, yc_train, yc_test, yy_train, yy_test = train_test_split(
+    X, y_crop, y_yield, test_size=0.2, random_state=42, stratify=y_crop)</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q14</span> What is <code>random_state=42</code> in train_test_split?</div>
+  <div class="a">
+    It ensures the split is the same every time the code runs — the same 240 rows always go to training and the same 60 rows to testing. Without this, the split is random each run, so accuracy results change every time, making evaluation unreliable.
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 3: MACHINE LEARNING ─── -->
+<div class="section-header">
+  <div class="section-icon">🤖</div>
+  <div>
+    <h2>Section 3 — Machine Learning Questions</h2>
+    <div class="section-sub">Most important section — expect 5–8 questions from here</div>
+  </div>
+  <div class="section-num">Q15–Q32</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q15</span> Which ML algorithms did you use and for what purpose?</div>
+  <div class="a">
+    We used <strong>two separate models</strong>:<br/><br/>
+    <ul>
+      <li><strong>Random Forest Classifier</strong> — to predict <em>which crop</em> to grow (Classification problem, 10 classes)</li>
+      <li><strong>Linear Regression</strong> — to predict <em>how much yield</em> to expect in quintals/acre (Regression problem)</li>
+    </ul>
+    Both models are trained on the same 7 features and stored as pickle files.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q16</span> What is a Random Forest? How does it work?</div>
+  <div class="a">
+    Random Forest is an <strong>ensemble learning algorithm</strong> that builds multiple Decision Trees and combines their results.<br/><br/>
+    <strong>How it works:</strong>
+    <ol>
+      <li>Creates <code>n_estimators=100</code> decision trees</li>
+      <li>Each tree is trained on a <strong>random subset</strong> of training data (bootstrap sampling)</li>
+      <li>Each split uses a <strong>random subset of features</strong> (feature bagging)</li>
+      <li>For classification: each tree votes → <strong>majority vote</strong> wins</li>
+      <li>For probability: <code>predict_proba()</code> returns fraction of trees voting for each class</li>
+    </ol>
+    <div class="tip">💡 Random Forest reduces overfitting compared to a single Decision Tree because individual tree errors cancel out when averaged across 100 trees.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q17</span> Why did you use Random Forest for classification instead of other algorithms?</div>
+  <div class="a">
+    <ul>
+      <li><strong>Handles non-linear relationships</strong> — crop suitability is not linearly separable</li>
+      <li><strong>Works well with mixed feature types</strong> — we have both continuous (temperature) and encoded categorical (soil type) features</li>
+      <li><strong>Provides class probabilities</strong> via <code>predict_proba()</code> — needed for the confidence % display</li>
+      <li><strong>Resistant to overfitting</strong> with <code>max_depth=10</code> constraint</li>
+      <li><strong>No feature scaling needed</strong> — Decision Trees are not affected by feature magnitude differences</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q18</span> What is <code>n_estimators=100</code> and <code>max_depth=10</code>?</div>
+  <div class="a">
+    <ul>
+      <li><strong><code>n_estimators=100</code></strong>: The forest has 100 decision trees. More trees = better accuracy but slower training. 100 is a good balance for a 300-row dataset.</li>
+      <li><strong><code>max_depth=10</code></strong>: Each tree can have at most 10 levels deep. This <strong>prevents overfitting</strong> — without this, trees grow until every leaf has 1 sample, perfectly memorizing training data but failing on new data.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q19</span> What is overfitting? How did you prevent it?</div>
+  <div class="a">
+    <strong>Overfitting</strong> means the model memorizes the training data too well and fails on new, unseen data. Example: the model scores 100% on training but 60% on test data.<br/><br/>
+    <strong>How we prevented it:</strong>
+    <ul>
+      <li><code>max_depth=10</code> — limits tree complexity</li>
+      <li>100 trees ensemble — individual overfitted trees cancel out</li>
+      <li>Train-test split — we evaluate on data the model never saw during training</li>
+      <li>Bootstrap sampling — each tree sees only ~63% of training data</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q20</span> How is crop confidence % calculated?</div>
+  <div class="a">
+    Using <code>crop_model.predict_proba(X)</code> from scikit-learn. This returns an array where each value is the <strong>fraction of 100 trees</strong> that voted for that class. For example, if 87 out of 100 trees say "Rice", the confidence is 87%.
+    <pre>proba = crop_model.predict_proba(X)[0]      # [0.87, 0.03, 0.05, ...]
+classes = crop_model.classes_               # ['Cotton','Groundnut','Maize',...]
+top3_idx = np.argsort(proba)[::-1][:3]     # indices of top 3 probabilities
+confidence = round(float(proba[class_index]) * 100, 1)  # e.g., 87.0</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q21</span> Why did you use Linear Regression for yield prediction?</div>
+  <div class="a">
+    Yield prediction is a <strong>regression problem</strong> — predicting a continuous number (e.g., 28.5 quintals/acre). Linear Regression was chosen because:
+    <ul>
+      <li>Yield has a <strong>roughly linear relationship</strong> with temperature, rainfall, and humidity within the crop-specific ranges we defined</li>
+      <li>Simple, fast, and interpretable</li>
+      <li>On a small 300-row synthetic dataset, a complex model would overfit anyway</li>
+    </ul>
+    <div class="highlight">⚠️ If asked "would you improve this?" — answer: "Yes, I would use a Random Forest Regressor or Gradient Boosting for yield prediction in a real system, as it can capture non-linear relationships better."</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q22</span> What is RMSE? What does it tell you about your model?</div>
+  <div class="a">
+    <strong>RMSE (Root Mean Squared Error)</strong> measures the average prediction error for regression.<br/><br/>
+    <code>RMSE = √( Σ(actual - predicted)² / n )</code><br/><br/>
+    If RMSE = 5.2 quintals/acre, our model is off by about <strong>±5.2 quintals/acre</strong> on average. Lower RMSE = better model. We use <code>numpy.sqrt(mean_squared_error(...))</code> to calculate it.
+    <div class="tip">💡 Why RMSE over MAE? RMSE penalizes large errors more (due to squaring), so it's stricter. For agricultural yield where large errors are costly, RMSE is preferred.</div>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q23</span> What is accuracy score? How accurate is your crop model?</div>
+  <div class="a">
+    Accuracy = (Number of correct predictions) / (Total predictions) × 100%<br/><br/>
+    For a 10-class problem, a random guesser would score 10% accuracy. Our Random Forest with <code>n_estimators=100, max_depth=10</code> on this synthetic dataset typically achieves <strong>85–95%+ accuracy</strong>. The high accuracy is expected because the dataset has well-separated crop parameter ranges — e.g., Rice needs 1200–2500mm rainfall while Wheat needs only 300–800mm.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q24</span> What is pickle? How are models saved and loaded?</div>
+  <div class="a">
+    <strong>Pickle</strong> is Python's built-in serialization module. It converts a Python object (like a trained ML model) into a byte stream saved as a <code>.pkl</code> file, and restores it later.
+    <pre># Saving (in model_train.py)
+with open("models/crop_model.pkl", "wb") as f:
+    pickle.dump(crop_model, f)
+
+# Loading (in app.py at startup)
+crop_model = pickle.load(open("models/crop_model.pkl", "rb"))</pre>
+    This way, the model is trained once and loaded instantly at every Flask server startup — no need to retrain.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q25</span> What are the 7 features used for prediction? Why these features?</div>
+  <div class="a">
+    <code>["temperature", "humidity", "rainfall", "soil_type_encoded", "land_size", "water_availability", "budget"]</code><br/><br/>
+    <ul>
+      <li><strong>Temperature, humidity, rainfall</strong> — primary climate features that determine crop viability</li>
+      <li><strong>Soil type</strong> — different crops need different soil chemistry and drainage</li>
+      <li><strong>Water availability</strong> — water requirement varies hugely (Rice=High, Groundnut=Low)</li>
+      <li><strong>Land size</strong> — affects total yield and financial calculation</li>
+      <li><strong>Budget</strong> — some crops (Turmeric, Sugarcane) require high investment</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q26</span> What is the difference between Classification and Regression?</div>
+  <div class="a">
+    <table>
+      <tr><th>Aspect</th><th>Classification</th><th>Regression</th></tr>
+      <tr><td>Output</td><td>Discrete class label</td><td>Continuous number</td></tr>
+      <tr><td>Example in project</td><td>Which crop? → "Rice"</td><td>How much yield? → 28.5 qtl/acre</td></tr>
+      <tr><td>Algorithm used</td><td>Random Forest Classifier</td><td>Linear Regression</td></tr>
+      <tr><td>Evaluation metric</td><td>Accuracy Score (%)</td><td>RMSE (quintals/acre)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q27</span> What is an ensemble method?</div>
+  <div class="a">
+    An ensemble method combines <strong>multiple models</strong> to produce a better result than any single model. Random Forest is an ensemble of Decision Trees. The key idea is: individual trees make different mistakes, but when you combine 100 trees, their errors cancel out and the overall prediction is more accurate and stable. This is called <strong>"wisdom of the crowd"</strong> in ML.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q28</span> What is a Decision Tree? How does it make a split?</div>
+  <div class="a">
+    A Decision Tree is a flowchart-like model that splits data based on feature values. At each node, it asks a question: "Is temperature > 30°C?" and splits into Yes/No branches. It picks the feature and threshold that gives the <strong>best information gain</strong> (reduces impurity the most). Impurity is measured by <strong>Gini Impurity</strong> (default in scikit-learn's Random Forest): a node is "pure" if all samples in it belong to one class.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q29</span> What is the feature vector shape sent to the model?</div>
+  <div class="a">
+    The feature vector is shape <strong>(1, 7)</strong> — one sample, seven features:
+    <pre>X = np.array([[temperature, humidity, rainfall,
+               soil_encoded, land_size, water_encoded, budget]])
+# Shape: (1, 7) — required by scikit-learn predict()</pre>
+    The order must exactly match the column order used during training in <code>model_train.py</code>.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q30</span> What is bootstrap sampling in Random Forest?</div>
+  <div class="a">
+    Bootstrap sampling means each tree is trained on a <strong>random sample with replacement</strong> from the training data. If we have 240 training rows, each tree gets a random 240 rows — but some rows may appear multiple times and some not at all (about 37% of rows are excluded per tree). The excluded rows are called <strong>Out-of-Bag (OOB) samples</strong> and can be used for validation without a separate test set.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q31</span> How does your system calculate estimated profit?</div>
+  <div class="a">
+    <pre>yield_per_acre = yield_model.predict(X)[0]    # Linear Regression output
+total_yield    = yield_per_acre × land_size    # quintals
+market_price   = MARKET[crop]                  # MSP rate in ₹/quintal
+profit         = total_yield × market_price    # in INR</pre>
+    Market prices are based on <strong>Government of India MSP (Minimum Support Price) 2024 rates</strong>. For example, Rice=₹2,183/qtl, Cotton=₹6,620/qtl, Turmeric=₹12,000/qtl.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q32</span> How is the risk level calculated?</div>
+  <div class="a">
+    <pre>def calc_risk(temp, rain, budget, water):
+    if temp > 42 or rain < 200 or rain > 2500:  return "High"
+    if budget < 15000 or water == "Low":         return "Medium"
+    return "Low"</pre>
+    Risk is <strong>High</strong> if climate is extreme (temperature over 42°C, or abnormal rainfall). Risk is <strong>Medium</strong> if the farmer has low budget (under ₹15,000) or depends only on rain. Otherwise <strong>Low</strong> — good conditions to proceed.
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 4: FLASK / BACKEND ─── -->
+<div class="section-header">
+  <div class="section-icon">🐍</div>
+  <div>
+    <h2>Section 4 — Flask &amp; Backend Questions</h2>
+    <div class="section-sub">REST API design, CORS, endpoints</div>
+  </div>
+  <div class="section-num">Q33–Q42</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q33</span> What is Flask? Why did you use it instead of Django?</div>
+  <div class="a">
+    Flask is a <strong>lightweight Python web framework</strong> for building web applications and REST APIs. We chose Flask over Django because:
+    <ul>
+      <li>Flask is <strong>microframework</strong> — minimal setup, no ORM or admin panel needed for a simple API</li>
+      <li>Our backend only needs 3 API endpoints — Django would be overkill</li>
+      <li>Flask integrates naturally with Python ML code (numpy, pandas, sklearn)</li>
+      <li>Faster to learn and deploy for a college project</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q34</span> What are the 3 API endpoints in your Flask app?</div>
+  <div class="a">
+    <table>
+      <tr><th>Route</th><th>Method</th><th>Purpose</th><th>Returns</th></tr>
+      <tr><td><code>/api/predict</code></td><td>POST</td><td>Main prediction endpoint</td><td>Crop, yield, profit, risk, top3, calendar</td></tr>
+      <tr><td><code>/api/history</code></td><td>GET</td><td>Last 10 predictions from SQLite</td><td>Array of prediction records</td></tr>
+      <tr><td><code>/api/health</code></td><td>GET</td><td>Server health check</td><td><code>{"status":"ok","modelsLoaded":true}</code></td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q35</span> What is CORS? Why is it needed in your project?</div>
+  <div class="a">
+    <strong>CORS (Cross-Origin Resource Sharing)</strong> is a browser security policy that blocks JavaScript from making requests to a different origin (domain/port) than the page it's on. In our project, the React frontend runs on <code>localhost:3001</code> and Flask on <code>localhost:5000</code> — these are <strong>different origins</strong>, so the browser blocks requests by default.<br/><br/>
+    We added CORS headers in Flask's <code>@app.after_request</code> to allow cross-origin requests:
+    <pre>r.headers["Access-Control-Allow-Origin"] = "*"
+r.headers["Access-Control-Allow-Headers"] = "Content-Type"
+r.headers["Access-Control-Allow-Methods"] = "GET,POST,OPTIONS"</pre>
+    We also handle <strong>OPTIONS preflight requests</strong> — browsers send these before the actual POST to ask if CORS is allowed.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q36</span> What is a REST API? Is your API RESTful?</div>
+  <div class="a">
+    <strong>REST (Representational State Transfer)</strong> is an architectural style for APIs that uses HTTP methods (GET, POST, PUT, DELETE) and returns stateless responses (usually JSON). Our API follows REST principles:
+    <ul>
+      <li><strong>Stateless</strong> — each request is independent, server stores no session state</li>
+      <li><strong>JSON responses</strong> — all endpoints return <code>application/json</code></li>
+      <li><strong>Proper HTTP methods</strong> — GET for read, POST for prediction</li>
+      <li><strong>URL structure</strong> — <code>/api/predict</code>, <code>/api/history</code></li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q37</span> What happens in the <code>/api/predict</code> endpoint step-by-step?</div>
+  <div class="a">
+    <ol>
+      <li>Receive POST request with JSON body (8 farm parameters)</li>
+      <li>Parse JSON using <code>request.get_json(force=True)</code></li>
+      <li>Encode soil type and water availability to integers</li>
+      <li>Build feature array: <code>np.array([[temp, hum, rain, soil, land, water, budget]])</code></li>
+      <li>Run <code>crop_model.predict(X)</code> → get crop name</li>
+      <li>Run <code>yield_model.predict(X)</code> → get yield per acre</li>
+      <li>Run <code>crop_model.predict_proba(X)</code> → get top-3 confidence scores</li>
+      <li>Calculate profit = yield × land_size × market_price</li>
+      <li>Calculate risk level</li>
+      <li>Save prediction to SQLite via <code>save_prediction()</code></li>
+      <li>Return JSON response with all calculated values</li>
+    </ol>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q38</span> How does the Vite proxy work? Why is it used?</div>
+  <div class="a">
+    The Vite dev server has a proxy configured in <code>vite.config.js</code>:
+    <pre>proxy: {
+  '/api': { target: 'http://localhost:5000', changeOrigin: true }
+}</pre>
+    When the React app makes a request to <code>/api/predict</code>, Vite intercepts it and <strong>forwards it to <code>http://localhost:5000/api/predict</code></strong>. This means the browser sees the request going to the same origin (<code>localhost:3001</code>), so <strong>no CORS issue</strong> occurs during development. In production, a reverse proxy (Nginx) would do the same job.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q39</span> What is <code>debug=True</code> in Flask? Should it be used in production?</div>
+  <div class="a">
+    <code>debug=True</code> enables two Flask features during development:
+    <ul>
+      <li><strong>Auto-reloader</strong> — Flask restarts automatically when you change a Python file</li>
+      <li><strong>Interactive debugger</strong> — shows detailed error pages with a PIN-protected browser console</li>
+    </ul>
+    <strong>Never use debug=True in production</strong> — the interactive debugger allows arbitrary Python code execution on the server, which is a critical security vulnerability.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q40</span> What is <code>request.get_json(force=True)</code>?</div>
+  <div class="a">
+    <code>request.get_json()</code> parses the request body as JSON. The <code>force=True</code> parameter tells Flask to parse JSON regardless of the <code>Content-Type</code> header. Without <code>force=True</code>, Flask only parses JSON if the header is <code>application/json</code>, which could fail for some frontend configurations.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q41</span> Why do you use a try-except in the predict endpoint?</div>
+  <div class="a">
+    To handle unexpected errors gracefully. If any step fails (invalid input, model error, calculation error), instead of crashing with a 500 Internal Server Error that exposes stack trace to the client, we catch the exception and return a clean JSON error:
+    <pre>except Exception as e:
+    return jsonify({"error": str(e)}), 500</pre>
+    The frontend then displays this as a user-friendly message.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q42</span> How are models loaded safely at Flask startup?</div>
+  <div class="a">
+    Models are loaded inside a try-except block when the module is first imported:
+    <pre>try:
+    crop_model  = pickle.load(open("models/crop_model.pkl", "rb"))
+    yield_model = pickle.load(open("models/yield_model.pkl", "rb"))
+    print("Models loaded OK")
+except FileNotFoundError:
+    crop_model = yield_model = None
+    print("ERROR: Run model_train.py first")</pre>
+    If the model files don't exist (e.g., <code>model_train.py</code> was never run), the server still starts but returns a <code>500</code> error for predictions instead of crashing entirely.
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 5: DATABASE ─── -->
+<div class="section-header">
+  <div class="section-icon">🗄️</div>
+  <div>
+    <h2>Section 5 — Database Questions</h2>
+    <div class="section-sub">SQLite, prediction storage, history retrieval</div>
+  </div>
+  <div class="section-num">Q43–Q47</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q43</span> Why did you use SQLite instead of MySQL or PostgreSQL?</div>
+  <div class="a">
+    SQLite is a <strong>serverless, file-based database</strong> — no separate database server process is needed. The entire database is stored in a single file (<code>predictions.db</code>). For our use case (storing prediction history for a single-user demo), SQLite is perfect because:
+    <ul>
+      <li>Zero setup — no install, no credentials</li>
+      <li>Python has built-in <code>sqlite3</code> library</li>
+      <li>Sufficient for low-concurrency applications</li>
+    </ul>
+    MySQL/PostgreSQL would be needed for production with multiple concurrent users.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q44</span> What is the schema of the predictions table?</div>
+  <div class="a">
+    <pre>CREATE TABLE predictions (
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    location           TEXT,
+    soil_type          TEXT,
+    land_size          REAL,
+    temperature        REAL,
+    rainfall           REAL,
+    humidity           REAL,
+    budget             REAL,
+    water_availability TEXT,
+    predicted_crop     TEXT,
+    predicted_yield    REAL,
+    estimated_profit   REAL,
+    risk_level         TEXT,
+    timestamp          TEXT    -- "YYYY-MM-DD HH:MM:SS"
+)</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q45</span> What is <code>conn.row_factory = sqlite3.Row</code>?</div>
+  <div class="a">
+    By default, SQLite returns rows as plain tuples (<code>(1, "Pune", "Loamy", ...)</code>). Setting <code>row_factory = sqlite3.Row</code> makes each row behave like a <strong>dictionary</strong>, so you can access values by column name: <code>row["predicted_crop"]</code> instead of <code>row[9]</code>. Combined with <code>dict(row)</code>, this easily converts rows to JSON-serializable Python dictionaries for the API response.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q46</span> Why is <code>init_db()</code> called at module import time?</div>
+  <div class="a">
+    The <code>CREATE TABLE IF NOT EXISTS</code> statement in <code>init_db()</code> ensures the <code>predictions</code> table exists before any insert or query runs. By calling it at module level (<code>init_db()</code> at the bottom of <code>database.py</code>), it automatically runs whenever Flask imports the database module — so the DB is always ready, even on first run.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q47</span> How does the history endpoint retrieve past predictions?</div>
+  <div class="a">
+    <pre>SELECT * FROM predictions ORDER BY id DESC LIMIT 10</pre>
+    <code>ORDER BY id DESC</code> returns newest records first. <code>LIMIT 10</code> returns only the last 10 predictions to keep the API response small and the UI clean.
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 6: REACT / FRONTEND ─── -->
+<div class="section-header">
+  <div class="section-icon">⚛️</div>
+  <div>
+    <h2>Section 6 — React &amp; Frontend Questions</h2>
+    <div class="section-sub">Components, hooks, state management, Axios</div>
+  </div>
+  <div class="section-num">Q48–Q55</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q48</span> What is React? What are components?</div>
+  <div class="a">
+    React is a <strong>JavaScript library for building user interfaces</strong>. It uses a <strong>component-based architecture</strong> — the UI is broken into reusable, independent pieces. Our project has these components:
+    <ul>
+      <li><code>Navbar</code> — top navigation bar</li>
+      <li><code>FarmForm</code> — input form with 8 fields, validation, live location</li>
+      <li><code>ResultDashboard</code> — shows prediction results, metric cards, calendar</li>
+      <li><code>LoadingSpinner</code> — shown while API call is in progress</li>
+      <li><code>App</code> — root component, manages state and API calls, renders bar chart</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q49</span> What is <code>useState</code>? Give examples from your project.</div>
+  <div class="a">
+    <code>useState</code> is a React Hook that adds <strong>state variables</strong> to a functional component. When state changes, React re-renders the component.
+    <pre>// In App.jsx
+const [result,  setResult]  = useState(null)   // prediction result
+const [loading, setLoading] = useState(false)  // spinner visibility
+const [error,   setError]   = useState('')     // error message
+
+// In FarmForm.jsx
+const [location,    setLocation]  = useState('')
+const [temperature, setTemp]      = useState(30)
+const [locating,    setLocating]  = useState(false)</pre>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q50</span> What is Axios? Why use it instead of the built-in fetch?</div>
+  <div class="a">
+    Axios is an HTTP client library for JavaScript. Advantages over <code>fetch</code>:
+    <ul>
+      <li><strong>Auto JSON parsing</strong> — <code>fetch</code> requires <code>response.json()</code> manually; Axios returns <code>data</code> directly</li>
+      <li><strong>Error handling</strong> — Axios throws errors for 4xx/5xx HTTP status codes; <code>fetch</code> only throws for network errors</li>
+      <li><strong>Request/response interceptors</strong> — useful for adding auth headers globally</li>
+      <li><strong>Shorter code</strong> — <code>axios.post(url, data)</code> vs multi-step <code>fetch</code></li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q51</span> What is Vite? Why use it instead of Create React App (CRA)?</div>
+  <div class="a">
+    Vite is a modern frontend build tool. vs CRA:
+    <ul>
+      <li><strong>Speed</strong> — Vite's dev server starts in milliseconds (uses native ES Modules); CRA can take 30+ seconds</li>
+      <li><strong>Hot Module Replacement</strong> — Vite updates only the changed module instantly; CRA re-bundles everything</li>
+      <li><strong>Built-in proxy</strong> — Vite's <code>server.proxy</code> config forwards API calls to Flask</li>
+      <li><strong>Smaller bundle</strong> — Vite uses Rollup for production builds, producing smaller output</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q52</span> How does the bar chart work in your project?</div>
+  <div class="a">
+    We use the <strong>Recharts</strong> library, specifically a <code>BarChart</code> with <code>layout="vertical"</code> to show a horizontal bar chart. The data is the <code>top3</code> array from the API:
+    <pre>[
+  { crop: "Maize",   confidence: 46.2 },
+  { crop: "Turmeric",confidence: 19.2 },
+  { crop: "Onion",   confidence: 13.4 }
+]</pre>
+    Each bar is colored differently using a <code>Cell</code> component with green, blue, and amber colors. The X-axis shows 0–100% and a <code>Tooltip</code> shows the exact percentage on hover.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q53</span> How is form validation done in your project?</div>
+  <div class="a">
+    <strong>Client-side validation</strong> in <code>FarmForm.jsx</code> before making the API call:
+    <pre>if (!location.trim())   return setError('Please enter your village or district name')
+if (!soilType)          return setError('Please select the type of soil on your farm')
+if (landSize &lt;= 0)      return setError('Please enter how many acres of land you have')
+if (!waterAvailability) return setError('Please select your water source')</pre>
+    The error is displayed in a red banner below the form. This prevents unnecessary API calls and gives immediate feedback to the user.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q54</span> What is <code>async/await</code>? How is it used in your project?</div>
+  <div class="a">
+    <code>async/await</code> is a JavaScript syntax for handling <strong>asynchronous operations</strong> (like API calls) in a readable, synchronous-looking style. In <code>App.jsx</code>:
+    <pre>const handleSubmit = async (formData) => {
+  setLoading(true)
+  try {
+    const data = await getPrediction(formData)  // waits for API response
+    setResult(data)
+  } catch (e) {
+    setError(e.response?.data?.error || 'Server error')
+  } finally {
+    setLoading(false)   // always runs, success or fail
+  }
+}</pre>
+    <code>await</code> pauses execution until the API call completes, without blocking the UI thread.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q55</span> What is CSS variable (custom property)? Give examples from your project.</div>
+  <div class="a">
+    CSS variables (custom properties) are reusable values defined with <code>--name</code> syntax. In our <code>index.css</code>:
+    <pre>:root {
+  --green:    #22c55e;
+  --bg2:      #112240;
+  --font-num: 'Roboto Mono', monospace;
+  --border:   #1e3a5f;
+}</pre>
+    These are used throughout all components: <code>color: var(--green)</code>. If we want to change the brand color, we only change it in one place in <code>:root</code> and it updates everywhere.
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 7: SYSTEM DESIGN ─── -->
+<div class="section-header">
+  <div class="section-icon">🏗️</div>
+  <div>
+    <h2>Section 7 — System Design &amp; Improvements</h2>
+    <div class="section-sub">How would you scale or improve this?</div>
+  </div>
+  <div class="section-num">Q56–Q61</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q56</span> What are the limitations of your current system?</div>
+  <div class="a">
+    <ul>
+      <li><strong>Synthetic dataset</strong> — 300 rows, not real farm data. Real-world accuracy would require field-collected data</li>
+      <li><strong>No authentication</strong> — anyone can access all predictions in history</li>
+      <li><strong>Single-user SQLite</strong> — not suitable for concurrent users</li>
+      <li><strong>No real-time weather</strong> — user manually inputs temperature and rainfall</li>
+      <li><strong>Linear Regression for yield</strong> — a non-linear model would be more accurate</li>
+      <li><strong>No mobile app</strong> — most Indian farmers use mobile phones</li>
+      <li><strong>English only</strong> — should support Hindi, Marathi, etc.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q57</span> How would you improve this project in the future?</div>
+  <div class="a">
+    <ul>
+      <li><strong>Real dataset</strong> — collect from Kaggle crop recommendation datasets or ICAR</li>
+      <li><strong>Auto weather data</strong> — integrate OpenWeatherMap API to auto-fill temperature, rainfall, humidity from location</li>
+      <li><strong>Better yield model</strong> — use Random Forest Regressor or Gradient Boosting</li>
+      <li><strong>Mobile app</strong> — React Native or Flutter for Android</li>
+      <li><strong>Multi-language support</strong> — Hindi, Marathi, Telugu, Tamil</li>
+      <li><strong>Image-based soil classification</strong> — CNN model to identify soil type from a photo</li>
+      <li><strong>Market price feed</strong> — connect to Agmarknet API for live crop prices</li>
+      <li><strong>User accounts</strong> — JWT-based auth with PostgreSQL</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q58</span> How would you deploy this project to production?</div>
+  <div class="a">
+    <ul>
+      <li><strong>Backend</strong>: Deploy Flask on AWS EC2 or Heroku, use <strong>Gunicorn</strong> as production WSGI server (replace <code>app.run(debug=True)</code>)</li>
+      <li><strong>Frontend</strong>: Run <code>npm run build</code> to get static files, host on <strong>Netlify</strong> or <strong>AWS S3 + CloudFront</strong></li>
+      <li><strong>Database</strong>: Migrate from SQLite to <strong>PostgreSQL</strong> (AWS RDS)</li>
+      <li><strong>Reverse proxy</strong>: <strong>Nginx</strong> to route <code>/api</code> to Flask and serve React static files</li>
+      <li><strong>Environment</strong>: Use <code>.env</code> files for secrets, never hardcode</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q59</span> What is the difference between supervised and unsupervised learning? Which did you use?</div>
+  <div class="a">
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td><strong>Supervised</strong></td><td>Model learns from labeled data (input → known output)</td><td>Our project — 300 rows with known crop labels</td></tr>
+      <tr><td><strong>Unsupervised</strong></td><td>Model finds patterns in unlabeled data</td><td>Clustering farmers by behavior</td></tr>
+      <tr><td><strong>Reinforcement</strong></td><td>Agent learns by reward/penalty from environment</td><td>Game-playing AI</td></tr>
+    </table>
+    We used <strong>supervised learning</strong> — both classification (crop type as label) and regression (yield per acre as continuous target).
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q60</span> What is the bias-variance tradeoff?</div>
+  <div class="a">
+    <ul>
+      <li><strong>Bias</strong> — error from oversimplified model (e.g., Linear Regression for complex data). High bias = underfitting</li>
+      <li><strong>Variance</strong> — error from model too sensitive to training data. High variance = overfitting</li>
+    </ul>
+    <strong>Tradeoff</strong>: reducing bias often increases variance and vice versa. Random Forest balances this with <code>max_depth=10</code> (limits variance) and 100 trees ensemble (reduces bias). The goal is a model that generalizes well to new data.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q61</span> What would change if you had 10,000 rows of real data?</div>
+  <div class="a">
+    <ul>
+      <li>Model accuracy would improve significantly with real variance</li>
+      <li>Could use <strong>cross-validation (k-fold)</strong> instead of single train-test split for more reliable evaluation</li>
+      <li>Could try more complex models: <strong>XGBoost, Neural Networks, SVM</strong></li>
+      <li>Feature importance analysis would be more meaningful</li>
+      <li>Could introduce <strong>hyperparameter tuning</strong> with GridSearchCV</li>
+    </ul>
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 8: VIVA QUESTIONS ─── -->
+<div class="section-header">
+  <div class="section-icon">🎓</div>
+  <div>
+    <h2>Section 8 — Viva / Project Defense Questions</h2>
+    <div class="section-sub">Tough questions examiners typically ask</div>
+  </div>
+  <div class="section-num">Q62–Q68</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q62</span> Why is your model accuracy high? Isn't it because the data is synthetic?</div>
+  <div class="a">
+    Yes, the high accuracy is partly because the synthetic data has <strong>well-separated parameter ranges</strong> for each crop — there's minimal overlap. This is an acknowledged limitation. In a real-world deployment, accuracy would likely be lower because real farm data has much more noise, measurement errors, and edge cases. The purpose of this project is to <strong>demonstrate the end-to-end system architecture</strong> — from data generation → model training → REST API → frontend UI. The ML pipeline is production-ready and would work with real data by simply replacing the CSV.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q63</span> Why didn't you use a Neural Network or Deep Learning?</div>
+  <div class="a">
+    Deep learning requires <strong>large datasets</strong> (thousands to millions of samples) to outperform classical ML algorithms. Our dataset has only 300 rows — a Neural Network would severely overfit and perform worse than Random Forest. For tabular data with fewer than 10,000 rows, <strong>tree-based models (Random Forest, XGBoost) consistently outperform Neural Networks</strong>. Deep learning would be appropriate if we had image inputs (satellite crop images, soil photos) or sequential data (time-series yield records).
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q64</span> How do you handle a new crop that wasn't in training data?</div>
+  <div class="a">
+    The current system cannot predict crops it was never trained on — this is a fundamental ML limitation. To add a new crop (e.g., Jowar), we would need to: add its parameter ranges to <code>CROP_PARAMS</code> in <code>generate_dataset.py</code>, regenerate the dataset, retrain both models, and update the <code>MARKET</code> and <code>CALENDAR</code> dictionaries in <code>app.py</code>. This is the full model retraining pipeline. In production, this would be automated with an MLOps pipeline (e.g., MLflow, DVC).
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q65</span> What happens if a farmer enters rainfall=1500mm but the app recommends Rice? Is that always correct?</div>
+  <div class="a">
+    Not necessarily — the model looks at <strong>all 7 features together</strong>, not just one. Even if rainfall is in the Rice range (1200–2500mm), the model may recommend a different crop if the soil type is Sandy (not suitable for Rice), or temperature is too low, or water availability is Low. This is the advantage of ML — it considers the combined effect of all features simultaneously, unlike simple rule-based systems.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q66</span> What is the difference between <code>predict()</code> and <code>predict_proba()</code>?</div>
+  <div class="a">
+    <ul>
+      <li><code>predict(X)</code> — returns the <strong>single best class label</strong> — the class with the highest probability. Returns: <code>["Rice"]</code></li>
+      <li><code>predict_proba(X)</code> — returns <strong>probability for every class</strong>. Returns: <code>[[0.03, 0.05, 0.87, ...]]</code> (one value per class, sums to 1.0)</li>
+    </ul>
+    We use <code>predict_proba()</code> to get confidence % and to generate the top-3 recommendations bar chart — which requires scores for all 10 crops, not just the winner.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q67</span> Why did you store the prediction in SQLite before returning the response?</div>
+  <div class="a">
+    We save first, then respond — this ensures the prediction is never lost even if the response fails mid-transmission. The save operation is lightweight (one SQL INSERT), so it doesn't delay the response. An alternative design would be to save asynchronously after the response, but that adds complexity (background threads) without meaningful benefit for our use case.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q68</span> How would you explain your project to a non-technical examiner?</div>
+  <div class="a">
+    <div class="tip">
+    "Think of it like a doctor for farmers. Just as a doctor asks about your symptoms and gives a diagnosis, our system asks about the farmer's land conditions — like soil type, rainfall, temperature — and uses Artificial Intelligence to prescribe the best crop to grow. It also tells the farmer how much crop they can expect to harvest and how much money they can earn. The AI has learned from hundreds of farming examples, so it can make smart recommendations based on the farmer's specific situation."
+    </div>
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 9: HR QUESTIONS ─── -->
+<div class="section-header">
+  <div class="section-icon">💼</div>
+  <div>
+    <h2>Section 9 — HR &amp; Behavioral Questions</h2>
+    <div class="section-sub">Common placement and interview soft-skill questions</div>
+  </div>
+  <div class="section-num">Q69–Q75</div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q69</span> Why did you choose this project topic?</div>
+  <div class="a">
+    Agriculture is the backbone of India's economy, employing over 50% of the workforce. Yet many farmers struggle with crop selection, often losing money due to poor decisions. I wanted to build something with <strong>real social impact</strong>. This project combines my interest in Machine Learning with a problem that matters to millions of people. It also gave me a chance to build a complete full-stack system — from data generation and ML training to REST API and React frontend — which prepared me well for industry roles.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q70</span> What was the most challenging part of this project?</div>
+  <div class="a">
+    The most challenging part was ensuring the <strong>feature encoding consistency</strong> between training and prediction. The soil type and water availability must be encoded identically in <code>generate_dataset.py</code> (when creating training data) and <code>app.py</code> (when predicting at runtime). Early on, a mismatch in encoding order caused wrong predictions — the model was "seeing" different feature values than it was trained on. This taught me the importance of having a <strong>single source of truth</strong> for preprocessing logic in ML pipelines.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q71</span> How did you divide work if it was a team project?</div>
+  <div class="a">
+    Tailor to your situation. Example answer:<br/><br/>
+    "Our team of 3 divided the work by layer: I handled the ML pipeline (dataset generation, model training, Flask API), a teammate built the React frontend, and the third member worked on testing, documentation, and the database layer. We used Git for version control and had weekly meetings to integrate our work. I also helped debug CORS issues between frontend and backend."
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q72</span> What did you learn from this project?</div>
+  <div class="a">
+    <ul>
+      <li>End-to-end ML deployment — not just training a model, but serving it via API</li>
+      <li>The importance of consistent data preprocessing between training and inference</li>
+      <li>React state management and how to connect a frontend to a backend API</li>
+      <li>How to handle CORS and cross-origin issues in web development</li>
+      <li>The value of building for a real user — a farmer — and making the UI simple and friendly</li>
+      <li>How to work with databases (SQLite) to persist and retrieve application state</li>
+    </ul>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q73</span> If you had 3 more months, what would you add?</div>
+  <div class="a">
+    <ol>
+      <li><strong>Live weather integration</strong> — auto-fill temperature, rainfall, humidity from OpenWeatherMap API using the detected location</li>
+      <li><strong>Mobile app</strong> — React Native version so farmers can use it on their phone without a browser</li>
+      <li><strong>Regional language support</strong> — Hindi and Marathi translations for UI text, so the system is accessible to farmers who can't read English</li>
+    </ol>
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q74</span> What is the difference between AI and Machine Learning?</div>
+  <div class="a">
+    <ul>
+      <li><strong>Artificial Intelligence (AI)</strong> — the broad field of making computers perform tasks that require human intelligence (reasoning, decision-making, language understanding)</li>
+      <li><strong>Machine Learning (ML)</strong> — a subset of AI where computers <strong>learn from data</strong> without being explicitly programmed. Instead of writing rules, you show the model examples and it finds patterns</li>
+      <li><strong>Deep Learning</strong> — a subset of ML using multi-layer neural networks, powerful for images, speech, and text</li>
+    </ul>
+    Our project uses ML (Random Forest) which is a subset of AI.
+  </div>
+</div>
+
+<div class="qa-block">
+  <div class="q"><span class="q-num">Q75</span> What is the real-world impact of your project?</div>
+  <div class="a">
+    India has approximately <strong>140 million farming households</strong>. Agricultural losses due to wrong crop selection run into thousands of crores annually. A system like ours, if deployed with real data and integrated with live weather APIs and market price feeds, could:
+    <ul>
+      <li>Help small and marginal farmers make better-informed decisions</li>
+      <li>Reduce crop wastage and financial loss</li>
+      <li>Be integrated into government schemes like PM Kisan or state Krishi portals</li>
+      <li>Work offline on low-end Android phones with a PWA (Progressive Web App) build</li>
+    </ul>
+    The system is a proof-of-concept that demonstrates how ML can be applied practically for agricultural decision support.
+  </div>
+</div>
+
+<div class="section-break"></div>
+
+<!-- ─── SECTION 10: QUICK REFERENCE ─── -->
+<div class="section-header">
+  <div class="section-icon">📌</div>
+  <div>
+    <h2>Section 10 — Quick Reference Cheat Sheet</h2>
+    <div class="section-sub">Numbers and facts to memorize before the interview</div>
+  </div>
+</div>
+
+<div class="tips-box">
+  <h4>⚠️ Key Numbers — Memorize These</h4>
+  <ul>
+    <li>Dataset: <strong>300 rows</strong> (30 per crop × 10 crops), 9 columns, 7 features</li>
+    <li>ML Models: <strong>RandomForestClassifier (100 trees, max_depth=10)</strong> + <strong>LinearRegression</strong></li>
+    <li>Train/Test split: <strong>80% / 20%</strong> with stratification, random_state=42</li>
+    <li>Backend port: <strong>5000</strong> (Flask), Frontend port: <strong>3001</strong> (Vite)</li>
+    <li>API endpoints: <strong>3</strong> — /api/predict (POST), /api/history (GET), /api/health (GET)</li>
+    <li>Crops supported: <strong>10</strong> — Rice, Wheat, Maize, Cotton, Soybean, Groundnut, Sugarcane, Onion, Potato, Turmeric</li>
+    <li>Input features: <strong>7</strong> — temperature, humidity, rainfall, soil_type_encoded, land_size, water_availability, budget</li>
+  </ul>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+  <div>
+    <div style="background:white;border:1px solid #d4e8d4;border-radius:10px;padding:16px;">
+      <div style="font-weight:800;font-size:13px;margin-bottom:10px;color:#0d2b0d;">Soil Encoding</div>
+      <table style="margin:0;">
+        <tr><th>Soil</th><th>Code</th></tr>
+        <tr><td>Sandy</td><td><code>0</code></td></tr>
+        <tr><td>Loamy</td><td><code>1</code></td></tr>
+        <tr><td>Clay</td><td><code>2</code></td></tr>
+        <tr><td>Black</td><td><code>3</code></td></tr>
+        <tr><td>Red</td><td><code>4</code></td></tr>
+      </table>
+    </div>
+  </div>
+  <div>
+    <div style="background:white;border:1px solid #d4e8d4;border-radius:10px;padding:16px;">
+      <div style="font-weight:800;font-size:13px;margin-bottom:10px;color:#0d2b0d;">MSP Market Prices (2024)</div>
+      <table style="margin:0;">
+        <tr><th>Crop</th><th>₹/Quintal</th></tr>
+        <tr><td>Rice</td><td><code>₹2,183</code></td></tr>
+        <tr><td>Wheat</td><td><code>₹2,275</code></td></tr>
+        <tr><td>Maize</td><td><code>₹1,962</code></td></tr>
+        <tr><td>Cotton</td><td><code>₹6,620</code></td></tr>
+        <tr><td>Turmeric</td><td><code>₹12,000</code></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top:16px;background:white;border:1px solid #d4e8d4;border-radius:10px;padding:16px;">
+  <div style="font-weight:800;font-size:13px;margin-bottom:10px;color:#0d2b0d;">Tech Stack Summary</div>
+  <table>
+    <tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>ML</td><td>scikit-learn</td><td>1.7.x</td><td>RandomForest + LinearRegression</td></tr>
+    <tr><td>Data</td><td>pandas + numpy</td><td>3.x / 2.x</td><td>Dataset creation, array ops</td></tr>
+    <tr><td>Backend</td><td>Flask</td><td>3.x</td><td>REST API server</td></tr>
+    <tr><td>Database</td><td>SQLite3</td><td>built-in</td><td>Prediction history</td></tr>
+    <tr><td>Frontend</td><td>React</td><td>18.x</td><td>UI components</td></tr>
+    <tr><td>Build</td><td>Vite</td><td>5.x</td><td>Dev server + proxy + bundler</td></tr>
+    <tr><td>HTTP</td><td>Axios</td><td>1.6.x</td><td>API calls from React</td></tr>
+    <tr><td>Charts</td><td>Recharts</td><td>2.10.x</td><td>Top-3 bar chart</td></tr>
+    <tr><td>Fonts</td><td>Roboto Mono</td><td>Google Fonts</td><td>Clear number display</td></tr>
+    <tr><td>Location</td><td>Nominatim API</td><td>OSM</td><td>Reverse geocoding (free)</td></tr>
+  </table>
+</div>
+
+<div style="margin-top:24px;background:#0a2a14;border:1px solid #22c55e;border-radius:12px;padding:20px 24px;text-align:center;">
+  <div style="font-size:28px;margin-bottom:8px;">🌾</div>
+  <div style="font-weight:800;font-size:16px;color:#4ade80;margin-bottom:6px;">All the Best for Your Interview!</div>
+  <div style="font-size:12px;color:rgba(255,255,255,0.6);">AI Crop Intelligence System — CSE Final Year Project 2025</div>
+</div>
+
+</div><!-- end .page -->
+</body>
+</html>
